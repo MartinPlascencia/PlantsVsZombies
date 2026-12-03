@@ -10,6 +10,8 @@ public class Health : MonoBehaviour
     private UnityEvent onDeath;
     [SerializeField]
     private UnityEvent onTakeDamage;
+    [SerializeField]
+    private LossHealthEvent[] lossHealthEvents;
     private float currentHealth;
     private float maxHealth;
     public bool IsDead => currentHealth <= 0;
@@ -19,6 +21,7 @@ public class Health : MonoBehaviour
     }
     public void Initialize()
     {
+        InitializeLossHealthEvents();
         currentHealth = maxHealth;
         UpdateHealthSlider();
     }
@@ -36,5 +39,34 @@ public class Health : MonoBehaviour
             onDeath?.Invoke();
         }
         UpdateHealthSlider();
+        CheckLossHealthEvents();
     }
+    public void CheckLossHealthEvents()
+    {
+        foreach (var lossHealthEvent in lossHealthEvents)
+        {
+            if (!lossHealthEvent.hasTriggered && 
+            currentHealth / maxHealth <= lossHealthEvent.healthPercentage)
+            {
+                lossHealthEvent.hasTriggered = true;
+                lossHealthEvent.onHealthLost?.Invoke();
+            }
+        }
+    }
+    public void InitializeLossHealthEvents()
+    {
+        foreach (var lossHealthEvent in lossHealthEvents)
+        {
+            lossHealthEvent.hasTriggered = false;
+        }
+    }
+}
+[System.Serializable]
+public class LossHealthEvent
+{
+    [Range(0f, 1f)]
+    public float healthPercentage;
+    public UnityEvent onHealthLost;
+    [HideInInspector]
+    public bool hasTriggered;
 }

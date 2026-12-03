@@ -14,18 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelsData
   levels:
   - enemies:
-    - enemyPrefab: {fileID: 4210566366097695171, guid: f4fc1d416b24a4a419861d6d5b940b62, type: 3}
+    - enemyPrefab: {fileID: 1016650707709091420, guid: e1f67018ee98ca44dbf3aa67cc8e7e18, type: 3}
       spawnTime: 1
-      laneIndex: 0
-    - enemyPrefab: {fileID: 4210566366097695171, guid: f4fc1d416b24a4a419861d6d5b940b62, type: 3}
-      spawnTime: 2
-      laneIndex: 3
-    - enemyPrefab: {fileID: 4210566366097695171, guid: f4fc1d416b24a4a419861d6d5b940b62, type: 3}
-      spawnTime: 3
-      laneIndex: 4
-    - enemyPrefab: {fileID: 4210566366097695171, guid: f4fc1d416b24a4a419861d6d5b940b62, type: 3}
-      spawnTime: 3
-      laneIndex: 4
+      laneIndex: 2
     cardLevels:
     - {fileID: 7640252878996202643, guid: 1d9cc234323884c479b46b07b1f70485, type: 3}
     - {fileID: 5005968557305592646, guid: 9defecd890ec5364686a72a7d4c88fcb, type: 3}
